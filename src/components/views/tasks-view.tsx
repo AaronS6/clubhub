@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { createPortal } from "react-dom"
 import {
   DndContext,
   DragOverlay,
@@ -281,9 +282,19 @@ function UserAvatar({
 // Main view
 // ---------------------------------------------------------------------------
 
+const subscribeNoop = () => () => {}
+
 export function TasksView() {
   const currentClubId = useAppStore((s) => s.currentClubId)
   const currentClub = useAppStore((s) => s.currentClub)
+  const isClient = React.useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false
+  )
+  const dragOverlayTarget = isClient
+    ? (document.querySelector<HTMLElement>(".ch-app") ?? document.body)
+    : null
 
   const [tab, setTab] = React.useState<"board" | "list">("board")
   const [teamFilter, setTeamFilter] = React.useState<string>("all")
@@ -653,11 +664,16 @@ export function TasksView() {
             myUserId={data?.myUserId}
             clubId={currentClubId}
           />
-          <DragOverlay>
-            {draggedTask ? (
-              <TaskCardContent task={draggedTask} dragging />
-            ) : null}
-          </DragOverlay>
+          {dragOverlayTarget
+            ? createPortal(
+                <DragOverlay>
+                  {draggedTask ? (
+                    <TaskCardContent task={draggedTask} dragging />
+                  ) : null}
+                </DragOverlay>,
+                dragOverlayTarget
+              )
+            : null}
         </DndContext>
       ) : (
         <ListView

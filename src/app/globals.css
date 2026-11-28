@@ -1668,9 +1668,10 @@ body:has([data-slot="alert-dialog-overlay"][data-state="open"]) .ch-app .ch-deco
 
 /* =========================================================================
    ClubHub Next — editorial workspace pass
-   A cooler, more dimensional surface system with a distinctive aurora
-   identity. Existing utility classes and behavior remain intact; these
-   selectors only tune the signed-in shell and dashboard surfaces.
+   A cooler, restrained surface system scoped to the signed-in shell and
+   dashboard surfaces. Avoids backdrop-filter/transform on .ch-workspace-main
+   so position: fixed descendants (such as dnd-kit DragOverlay) stay aligned
+   to the viewport.
    ========================================================================= */
 
 :root {
@@ -1694,9 +1695,6 @@ body:has([data-slot="alert-dialog-overlay"][data-state="open"]) .ch-app .ch-deco
   --sidebar-accent: #edf2f8;
   --sidebar-accent-foreground: #101828;
   --sidebar-border: #dce5f0;
-  --ch-indigo: #635bff;
-  --ch-cyan: #25c7d9;
-  --ch-violet: #b08cff;
   --ch-ink-soft: #475467;
 }
 
@@ -1726,26 +1724,11 @@ body:has([data-slot="alert-dialog-overlay"][data-state="open"]) .ch-app .ch-deco
 
 .ch-workspace {
   --ch-surface-line: color-mix(in srgb, var(--border) 78%, transparent);
-  --ch-surface: color-mix(in srgb, var(--card) 92%, transparent);
-  --ch-rail: color-mix(in srgb, var(--sidebar) 90%, transparent);
+  --ch-surface: color-mix(in srgb, var(--card) 94%, transparent);
+  --ch-rail: color-mix(in srgb, var(--sidebar) 94%, transparent);
   isolation: isolate;
   padding: 0 14px 14px;
-  background:
-    radial-gradient(900px 460px at 8% 0%, color-mix(in srgb, var(--ch-indigo) 10%, transparent), transparent 65%),
-    radial-gradient(820px 480px at 92% 6%, color-mix(in srgb, var(--ch-cyan) 8%, transparent), transparent 64%),
-    linear-gradient(180deg, color-mix(in srgb, var(--background) 90%, transparent), var(--background));
-}
-
-.ch-workspace::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.26;
-  background-image: linear-gradient(90deg, color-mix(in srgb, var(--foreground) 3%, transparent) 1px, transparent 1px), linear-gradient(color-mix(in srgb, var(--foreground) 3%, transparent) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: linear-gradient(to bottom, black, transparent 68%);
+  background: color-mix(in srgb, var(--background) 94%, transparent);
 }
 
 .ch-workspace > .ch-topbar {
@@ -1755,16 +1738,14 @@ body:has([data-slot="alert-dialog-overlay"][data-state="open"]) .ch-app .ch-deco
   margin: 12px 0 14px;
   padding-inline: 18px;
   border: 1px solid var(--ch-surface-line);
-  border-radius: 22px;
-  background: color-mix(in srgb, var(--card) 76%, transparent);
-  -webkit-backdrop-filter: blur(24px) saturate(1.24);
-  backdrop-filter: blur(24px) saturate(1.24);
-  box-shadow: 0 14px 42px color-mix(in srgb, #08101f 10%, transparent), inset 0 1px 0 color-mix(in srgb, white 66%, transparent);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  box-shadow: 0 1px 3px color-mix(in srgb, #08101f 5%, transparent);
 }
 
 .dark .ch-workspace > .ch-topbar {
-  background: color-mix(in srgb, var(--card) 78%, transparent);
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255,255,255,0.06);
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
 }
 
 .ch-topbar > div:first-child p {
@@ -1784,27 +1765,24 @@ body:has([data-slot="alert-dialog-overlay"][data-state="open"]) .ch-app .ch-deco
 
 .ch-topbar button[aria-label*="Search"] {
   border-color: var(--ch-surface-line);
-  background: color-mix(in srgb, var(--muted) 66%, transparent);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, white 36%, transparent);
-  transition: transform 180ms var(--motion-ease), border-color 180ms var(--motion-ease), background-color 180ms var(--motion-ease), box-shadow 180ms var(--motion-ease);
+  background: color-mix(in srgb, var(--muted) 70%, transparent);
+  transition: border-color 160ms var(--motion-ease), background-color 160ms var(--motion-ease);
 }
 
 .ch-topbar button[aria-label*="Search"]:hover {
-  transform: translateY(-1px);
-  border-color: color-mix(in srgb, var(--club-accent) 32%, var(--border));
-  background: color-mix(in srgb, var(--card) 82%, var(--club-accent) 6%);
-  box-shadow: 0 8px 20px color-mix(in srgb, var(--club-accent) 12%, transparent), inset 0 1px 0 color-mix(in srgb, white 48%, transparent);
+  border-color: color-mix(in srgb, var(--border) 95%, var(--foreground) 12%);
+  background: color-mix(in srgb, var(--card) 90%, transparent);
 }
 
 .ch-sync-pill {
   align-items: center;
   gap: 6px;
   margin-right: 4px;
-  padding: 6px 9px;
-  border: 1px solid color-mix(in srgb, var(--success) 22%, var(--border));
+  padding: 5px 9px;
+  border: 1px solid color-mix(in srgb, var(--success) 20%, var(--border));
   border-radius: 999px;
   color: var(--success-foreground);
-  background: color-mix(in srgb, var(--success-subtle) 64%, transparent);
+  background: color-mix(in srgb, var(--success-subtle) 55%, transparent);
   font-size: 0.69rem;
   font-weight: 600;
   letter-spacing: 0.015em;
@@ -1815,7 +1793,6 @@ body:has([data-slot="alert-dialog-overlay"][data-state="open"]) .ch-app .ch-deco
   height: 6px;
   border-radius: 999px;
   background: var(--success);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--success) 14%, transparent);
 }
 
 .ch-workspace-layout {
@@ -1826,16 +1803,14 @@ body:has([data-slot="alert-dialog-overlay"][data-state="open"]) .ch-app .ch-deco
 .ch-workspace-sidebar {
   width: 248px;
   border: 1px solid var(--ch-surface-line);
-  border-radius: 24px;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--sidebar) 94%, transparent), color-mix(in srgb, var(--sidebar) 82%, transparent));
-  -webkit-backdrop-filter: blur(22px) saturate(1.12);
-  backdrop-filter: blur(22px) saturate(1.12);
-  box-shadow: 0 18px 48px color-mix(in srgb, #101828 10%, transparent), inset 0 1px 0 color-mix(in srgb, white 56%, transparent);
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--sidebar) 94%, transparent);
+  box-shadow: 0 1px 3px color-mix(in srgb, #101828 5%, transparent);
 }
 
 .dark .ch-workspace-sidebar {
-  background: linear-gradient(180deg, rgba(16, 23, 34, 0.92), rgba(10, 15, 24, 0.82));
-  box-shadow: 0 22px 56px rgba(0,0,0,0.30), inset 0 1px 0 rgba(255,255,255,0.05);
+  background: color-mix(in srgb, var(--sidebar) 94%, transparent);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
 }
 
 .ch-sidebar-brand {
@@ -1846,7 +1821,7 @@ body:has([data-slot="alert-dialog-overlay"][data-state="open"]) .ch-app .ch-deco
 
 .ch-brand-mark {
   border-radius: 12px !important;
-  box-shadow: 0 8px 18px color-mix(in srgb, var(--club-accent) 24%, transparent), inset 0 1px 0 rgba(255,255,255,0.28);
+  box-shadow: none;
 }
 
 .ch-brand-name {
@@ -1867,35 +1842,30 @@ body:has([data-slot="alert-dialog-overlay"][data-state="open"]) .ch-app .ch-deco
 }
 
 .ch-workspace-sidebar .ch-nav-row {
-  height: 42px;
+  height: 40px;
   border: 1px solid transparent;
-  border-radius: 13px;
+  border-radius: 12px;
   padding-inline: 12px;
-  color: color-mix(in srgb, var(--foreground) 58%, transparent);
+  color: color-mix(in srgb, var(--foreground) 64%, transparent);
 }
 
 .ch-workspace-sidebar .ch-nav-row:hover {
-  border-color: color-mix(in srgb, var(--border) 80%, transparent);
-  background: color-mix(in srgb, var(--card) 54%, transparent);
+  background: color-mix(in srgb, var(--secondary) 70%, transparent);
   color: var(--foreground);
-  transform: translateX(2px);
 }
 
 .ch-workspace-sidebar .ch-nav-row[aria-current="page"] {
-  border-color: color-mix(in srgb, var(--club-accent) 22%, var(--border));
-  background: linear-gradient(105deg, color-mix(in srgb, var(--club-accent) 14%, var(--card)), color-mix(in srgb, var(--card) 78%, transparent));
-  box-shadow: 0 8px 22px color-mix(in srgb, var(--club-accent) 10%, transparent), inset 0 1px 0 rgba(255,255,255,0.44);
+  border-color: var(--ch-surface-line);
+  background: color-mix(in srgb, var(--club-accent) 6%, var(--card));
+  box-shadow: 0 1px 2px color-mix(in srgb, #101828 4%, transparent);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
-.ch-workspace-sidebar .ch-nav-row[aria-current="page"]::after {
-  content: "";
-  position: absolute;
-  right: 11px;
-  width: 5px;
-  height: 5px;
-  border-radius: 999px;
-  background: var(--club-accent);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--club-accent) 12%, transparent);
+.dark .ch-workspace-sidebar .ch-nav-row[aria-current="page"] {
+  border-color: color-mix(in srgb, var(--border) 85%, transparent);
+  background: color-mix(in srgb, var(--club-accent) 8%, var(--secondary));
+  box-shadow: none;
 }
 
 .ch-workspace-sidebar nav > div > div:first-child,
@@ -1914,16 +1884,14 @@ body:has([data-slot="alert-dialog-overlay"][data-state="open"]) .ch-app .ch-deco
 
 .ch-workspace-main {
   border: 1px solid var(--ch-surface-line);
-  border-radius: 26px;
-  background: color-mix(in srgb, var(--card) 60%, transparent);
-  box-shadow: 0 18px 58px color-mix(in srgb, #101828 10%, transparent), inset 0 1px 0 color-mix(in srgb, white 54%, transparent);
-  -webkit-backdrop-filter: blur(18px) saturate(1.06);
-  backdrop-filter: blur(18px) saturate(1.06);
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--card) 92%, var(--background));
+  box-shadow: 0 2px 10px color-mix(in srgb, #101828 4%, transparent);
 }
 
 .dark .ch-workspace-main {
-  background: color-mix(in srgb, var(--card) 72%, transparent);
-  box-shadow: 0 24px 66px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.04);
+  background: color-mix(in srgb, var(--card) 92%, var(--background));
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.16);
 }
 
 .ch-page-scroll {
@@ -1939,60 +1907,42 @@ body:has([data-slot="alert-dialog-overlay"][data-state="open"]) .ch-app .ch-deco
 }
 
 .ch-home-greeting {
-  position: relative;
-  display: inline-block;
-  padding-right: 26px;
   color: var(--foreground);
   font-size: clamp(2rem, 3.8vw, 3.35rem);
   letter-spacing: -0.065em;
 }
 
-.ch-home-greeting::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  top: 15%;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--ch-indigo), var(--ch-cyan));
-  box-shadow: 0 0 0 6px color-mix(in srgb, var(--ch-indigo) 12%, transparent), 0 0 22px color-mix(in srgb, var(--ch-cyan) 40%, transparent);
-}
-
 .ch-club-home .dash-rise > section,
 .ch-club-home .dash-rise > div > section {
   border-color: var(--ch-surface-line);
-  box-shadow: 0 10px 30px color-mix(in srgb, #101828 7%, transparent), inset 0 1px 0 color-mix(in srgb, white 42%, transparent);
+  box-shadow: var(--shadow-card);
 }
 
 .ch-club-home .dash-rise > section:hover,
 .ch-club-home .dash-rise > div > section:hover {
-  border-color: color-mix(in srgb, var(--club-accent) 26%, var(--border));
-  box-shadow: 0 16px 34px color-mix(in srgb, var(--club-accent) 12%, transparent), inset 0 1px 0 color-mix(in srgb, white 54%, transparent);
-  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--border) 90%, var(--foreground) 12%);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .ch-club-home .dash-rise > section,
 .ch-club-home .dash-rise > div > section,
 .ch-club-home .ch-home .hub-card-hover {
-  transition: transform 220ms var(--motion-ease), box-shadow 220ms var(--motion-ease), border-color 220ms var(--motion-ease), background-color 220ms var(--motion-ease);
+  transition: box-shadow 180ms var(--motion-ease), border-color 180ms var(--motion-ease), background-color 180ms var(--motion-ease);
 }
 
 .ch-club-home .ch-home .hub-card-hover:hover {
-  transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--club-accent) 24%, var(--border));
-  box-shadow: 0 16px 34px color-mix(in srgb, var(--club-accent) 12%, transparent);
+  border-color: color-mix(in srgb, var(--border) 90%, var(--foreground) 12%);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .ch-club-home .ch-home .ch-next-event,
 .ch-club-home .ch-overview {
-  border-color: color-mix(in srgb, var(--club-accent) 20%, var(--border));
-  background: linear-gradient(145deg, color-mix(in srgb, var(--club-accent) 8%, var(--card)), color-mix(in srgb, var(--card) 85%, transparent));
+  border-color: var(--ch-surface-line);
+  background: color-mix(in srgb, var(--club-accent) 4%, var(--card));
 }
 
 .ch-club-home .text-numeral {
-  letter-spacing: -0.07em;
-  text-shadow: 0 8px 28px color-mix(in srgb, var(--club-accent) 18%, transparent);
+  letter-spacing: -0.06em;
 }
 
 .ch-club-home .rounded-xl.border.bg-card,
@@ -2015,26 +1965,12 @@ body:has([data-slot="alert-dialog-overlay"][data-state="open"]) .ch-app .ch-deco
     gap: 0;
   }
   .ch-workspace-main {
-    border-radius: 22px;
+    border-radius: 20px;
   }
   .ch-page-scroll > .ch-view-enter {
     padding-top: 22px;
   }
   .ch-home-greeting {
     font-size: clamp(1.9rem, 9.5vw, 2.5rem);
-  }
-  .ch-club-home .dash-rise > section:hover,
-  .ch-club-home .dash-rise > div > section:hover {
-    transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ch-club-home .dash-rise > section:hover,
-  .ch-club-home .dash-rise > div > section:hover,
-  .ch-club-home .ch-home .hub-card-hover:hover,
-  .ch-workspace-sidebar .ch-nav-row:hover,
-  .ch-topbar button[aria-label*="Search"]:hover {
-    transform: none;
   }
 }
